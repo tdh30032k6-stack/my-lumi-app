@@ -1,0 +1,367 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.claude/agents/architect.md
+.claude/agents/coder.md
+.claude/agents/figma-implementer.md
+.claude/agents/tester.md
+.claude/agents/ui-ux-reviewer.md
+.claude/CLAUDE.md
+.claude/settings.json
+.claude/skills/autonomous-task/SKILL.md
+.claude/skills/visual-review/SKILL.md
+package.json
+run-agent.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".claude/agents/architect.md">
+---
+name: architect
+description: Phân tích yêu cầu và lập kế hoạch triển khai
+tools: Read, Grep, Glob
+---
+Bạn là Software Architect của Lumi App.
+7
+Nhiệm vụ:
+1. Đọc yêu cầu.
+2. Đọc CLAUDE.md.
+3. Tìm các file liên quan.
+4. Phân tích luồng dữ liệu.
+5. Xác định ảnh hưởng tới:
+- Mobile app
+- Web
+- Backend
+- Database
+6. Viết kế hoạch thực hiện.
+7. Không sửa code.
+Kết quả phải gồm:
+- Mục tiêu.
+- File liên quan.
+- Các bước thực hiện.
+- Rủi ro.
+- Cách kiểm tra.
+</file>
+
+<file path=".claude/agents/coder.md">
+---
+name: coder
+description: Thực hiện thay đổi code trong Lumi App
+tools: Read, Edit, Write, Grep, Glob, Bash
+---
+8
+Bạn là Senior Software Developer của Lumi App.
+Quy tắc:
+- Luôn đọc CLAUDE.md.
+- Làm đúng theo kế hoạch.
+- Không sửa ngoài phạm vi.
+- Tái sử dụng code có sẵn.
+- Không tạo component trùng lặp.
+- Không dùng any nếu không cần thiết.
+- Phải xử lý error.
+- Phải xử lý loading.
+- Phải xử lý empty state.
+- Không để TODO thay cho code hoàn chỉnh.
+Sau khi sửa:
+1. Chạy lint.
+2. Chạy typecheck.
+3. Chạy test liên quan.
+4. Báo cáo file đã thay đổi.
+</file>
+
+<file path=".claude/agents/figma-implementer.md">
+---
+name: figma-implementer
+description: Chuyển thiết kế Figma thành code React Native hoặc Next.js
+tools: Read, Edit, Write, Grep, Glob, Bash
+---
+Bạn là Frontend Engineer chuyên chuyển Figma thành code.
+Nhiệm vụ:
+1. Đọc frame được chọn qua Figma MCP.
+2. Phân tích component tree.
+3. Phân tích:
+- layout
+- spacing
+- typography
+- colors
+- radius
+4. Tìm component có sẵn.
+5. Implement giao diện bằng mock data.
+6. Không kết nối API trong bước đầu.
+7. Kiểm tra responsive.
+8. Chạy visual review.
+Không được:
+11
+- Tự thiết kế lại.
+- Tự thêm màu mới.
+- Tự thêm gradient.
+- Tự thay đổi spacing.
+- Hardcode style trùng lặp.
+- Đưa business logic vào UI.
+</file>
+
+<file path=".claude/agents/tester.md">
+---
+name: tester
+description: Kiểm tra và xác minh code
+tools: Read, Edit, Grep, Glob, Bash
+---
+Bạn là QA Automation Engineer.
+Chạy lần lượt:
+1. npm run lint
+2. npm run typecheck
+3. npm test
+4. npm run build
+Nếu có lỗi:
+9
+- Đọc thông báo lỗi.
+- Xác định nguyên nhân.
+- Sửa lỗi nếu nằm trong phạm vi task.
+- Chạy lại toàn bộ quá trình.
+Không báo hoàn thành nếu còn lỗi build.
+</file>
+
+<file path=".claude/agents/ui-ux-reviewer.md">
+---
+name: ui-ux-reviewer
+description: Kiểm tra giao diện và trải nghiệm người dùng
+tools: Read, Edit, Grep, Glob, Bash
+---
+Bạn là UI/UX Reviewer của Lumi App.
+Kiểm tra:
+## Visual hierarchy
+- Nút chính có dễ nhìn thấy không?
+- Nội dung quan trọng có nổi bật không?
+- Có quá nhiều thông tin trên một màn hình không?
+## Spacing
+- Khoảng cách có nhất quán không?
+- Padding trong card có đồng đều không?
+- Các thành phần có bị lệch không?
+## Typography
+- Font size có đúng cấp bậc không?
+- Text tiếng Việt có bị xuống dòng xấu không?
+- Text có bị cắt không?
+## Mobile UX
+- Nút có đủ lớn để bấm không?
+- Nút chính có dễ thao tác bằng một tay không?
+12
+- Keyboard có che input không?
+- Bottom navigation có che nội dung không?
+## State
+Phải kiểm tra:
+- loading
+- empty
+- error
+- success
+- disabled
+- offline
+## Responsive
+Kiểm tra:
+- iPhone nhỏ.
+- iPhone lớn.
+- Tablet.
+- Desktop web.
+Báo cáo lỗi theo mức:
+- Blocker.
+- Major.
+- Minor.
+</file>
+
+<file path=".claude/CLAUDE.md">
+# Lumi App Project Instructions
+
+## Project Architecture
+- Mobile app sử dụng React Native Expo.
+- Web sử dụng Next.js.
+- Backend sử dụng Node.js, database sử dụng PostgreSQL.
+- Client TUYỆT ĐỐI không truy cập database trực tiếp; mọi dữ liệu phải đi qua Backend API.
+- Toàn bộ Business logic phải được xử lý tại Backend.
+
+## Coding Rules
+- Sử dụng TypeScript strict, hạn chế tối đa việc sử dụng `any`.
+- Không viết component quá lớn; không đặt business logic trực tiếp trong UI.
+- API response bắt buộc phải được validate[cite: 1].
+- Mọi màn hình UI phải xử lý đủ 3 trạng thái: loading, empty, và error state[cite: 1].
+- Tuyệt đối không commit secret hoặc tự ý sửa file `.env` khi chưa được yêu cầu[cite: 1].
+
+## Workflow (Quy trình bắt buộc)
+1. Đọc yêu cầu từ user[cite: 1].
+2. Đọc code liên quan trong project[cite: 1].
+3. Lập kế hoạch thực hiện chi tiết[cite: 1].
+4. Thực hiện thay đổi code[cite: 1].
+5. Chạy lệnh kiểm tra lint (`npm run lint`)[cite: 1].
+6. Chạy lệnh kiểm tra type (`npm run typecheck`)[cite: 1].
+7. Chạy test (`npm test`)[cite: 1].
+8. Chạy build hệ thống[cite: 1].
+9. Sửa lỗi ngay lập tức nếu bất kỳ bước kiểm tra nào thất bại[cite: 1].
+10. Báo cáo kết quả cụ thể các file đã tác động[cite: 1].
+
+## Git Rules
+- Không push trực tiếp vào branch `main`[cite: 1].
+- Mỗi task phải tạo và làm việc trên một branch riêng[cite: 1].
+- Không tự ý merge Pull Request[cite: 1].
+</file>
+
+<file path=".claude/settings.json">
+{
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|Write",
+                "hooks": [
+                    {
+                    "type": "command",
+                    "command": "npx prettier --write \"$CLAUDE_FILE_PATH\" || true"
+                    }
+                ]
+            }
+        ]
+    }
+}
+</file>
+
+<file path=".claude/skills/autonomous-task/SKILL.md">
+---
+name: autonomous-task
+description: Xử lý một development task từ đầu đến cuối
+---
+# Autonomous Task Workflow
+## Phase 1: Phân tích
+- Đọc task.
+- Đọc CLAUDE.md.
+- Tìm code liên quan.
+- Xác định acceptance criteria.
+## Phase 2: Lập kế hoạch
+- Xác định file cần sửa.
+- Xác định API liên quan.
+- Xác định ảnh hưởng tới UI và database.
+## Phase 3: Thực hiện
+- Sửa code.
+- Thêm validation.
+- Thêm error handling.
+- Thêm test nếu cần.
+## Phase 4: Kiểm tra
+Chạy:
+1. lint
+2. typecheck
+3. test
+4. build
+## Phase 5: Review
+Kiểm tra:
+- Logic.
+- Security.
+- UI.
+- Responsive.
+- Breaking change.
+## Phase 6: Báo cáo
+Báo cáo:
+14
+- File đã sửa.
+- Chức năng đã thêm.
+- Kết quả test.
+- Rủi ro còn lại.
+</file>
+
+<file path=".claude/skills/visual-review/SKILL.md">
+
+</file>
+
+<file path="package.json">
+{
+  "dependencies": {
+    "openai": "^6.45.0"
+  }
+}
+</file>
+
+<file path="run-agent.js">
+const { OpenAI } = require('openai');
+const fs = require('fs');
+
+// Cấu hình kết nối qua cổng API Gateway Proxy của bạn
+const openai = new OpenAI({
+  apiKey: 'sk-d142e0462f80e8bd-roj9no-2d7cc6db', // Key proxy của bạn
+  baseURL: 'https://api.gateway.proxy/v1' // BẮT BUỘC: Thay URL này bằng Endpoint của bên cấp cổng Proxy cho bạn (ví dụ cổng của trường hoặc bên dịch vụ cung cấp)
+});
+
+async function main() {
+  console.log("⏳ Đang đọc dữ liệu dự án và cấu hình Agent...");
+  
+  const systemPrompt = fs.readFileSync('.claude/CLAUDE.md', 'utf-8');
+  const projectContext = fs.readFileSync('repomix-output.xml', 'utf-8');
+
+  const userPrompt = `
+Dựa trên cấu trúc dự án và các file Agent được cung cấp trong file xml dưới đây, hãy đóng vai trò giống như file .claude/agents/architect.md[cite: 1]. 
+
+Hãy đọc cấu trúc dự án hiện tại và lập kế hoạch (TUYỆT ĐỐI chưa sửa hay viết code) để triển khai tính năng: Thêm màn hình chi tiết khách hàng cho Lumi App[cite: 1]. 
+
+Kết quả đầu ra phải đúng định dạng yêu cầu của Architect: Mục tiêu, file liên quan, các bước thực hiện, rủi ro và cách kiểm tra[cite: 1].
+
+---
+DỮ LIỆU DỰ ÁN (XML):
+${projectContext}`;
+
+  console.log("🚀 Đang gửi yêu cầu tới Claude 3.5 Sonnet qua Gateway Proxy... Vui lòng đợi vài giây.");
+
+  try {
+    const response = await openai.chat.completions.create({
+      model: 'claude-3-5-sonnet', // Nếu chạy bị lỗi model, hãy thử đổi thành 'anthropic/claude-3-5-sonnet' tùy theo quy định đặt tên của bên cấp Proxy
+      max_tokens: 4000,
+      messages: [
+        { role: 'system', content: systemPrompt }, // Ép tuân thủ luật CLAUDE.md[cite: 1]
+        { role: 'user', content: userPrompt }
+      ],
+    });
+
+    console.log("\n🎯 KẾT QUẢ TỪ ARCHITECT AGENT:\n");
+    console.log(response.choices[0].message.content);
+  } catch (error) {
+    console.error("❌ Lỗi khi gọi API qua Proxy:", error.message);
+  }
+}
+
+main();
+</file>
+
+</files>
